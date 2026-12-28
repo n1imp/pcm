@@ -2,9 +2,15 @@
 
 Método replicável para desenvolver software com agentes de IA sem perder continuidade, evidência nem autoridade.
 
-## Instalação rápida
+## Instalação
 
-Copie a pasta `.pcm/` para a raiz do seu projeto e siga as instruções contidas nela para registrar estado, decisões e evidências.
+Clone este repositório:
+
+```bash
+git clone https://github.com/n1imp/pcm.git
+```
+
+Copie as pastas `.pcm/` e `templates/` para a raiz do seu projeto e siga as instruções contidas nelas para registrar estado, decisões e evidências.
 
 ## Princípios
 
