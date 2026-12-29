@@ -16,12 +16,12 @@ Toda decisão que afeta escopo, custo, risco ou aceitação precisa estar regist
 
 | Informação | Registro canônico | Por que precisa viajar |
 |---|---|---|
-| Objetivo, escopo e fora de escopo | Missão (`templates/MISSION.md`) | Impede reabrir o que já foi decidido |
-| Estado atual e próximo passo | `STATUS.md` / `.pcm/STATE.md` | Permite retomar sem redescobrir o ponto de parada |
-| Decisões e alternativas rejeitadas | ADR (`templates/ADR.md`) | Evita repetir discussões encerradas |
+| Objetivo, escopo e fora de escopo | Missão (`pcm-mission/1.0`) | Impede reabrir o que já foi decidido |
+| Estado atual e próximo passo | `.pcm/STATE.json` (fonte canônica; `STATUS.md`/`.pcm/STATE.md` são só resumos derivados) | Permite retomar sem redescobrir o ponto de parada |
+| Decisões e alternativas rejeitadas | ADR | Evita repetir discussões encerradas |
 | Papéis e autoridade | `.pcm/ROLES.md` | Define quem decide, quem executa, quem revisa |
-| Evidência de cada entrega | Manifesto de evidência (`templates/evidence-manifest.json`) | Sustenta gates sem confiar em afirmações |
-| Riscos, bloqueios e pendências | Checkpoint (`templates/checkpoint.json`) / handoff (`templates/handoff.json`) | Torna visível o que pode travar a retomada |
+| Evidência de cada entrega | Manifesto de evidência (`pcm-evidence/1.0`) | Sustenta gates sem confiar em afirmações |
+| Riscos, bloqueios e pendências | Checkpoint (`pcm-checkpoint/1.0`) / handoff (`pcm-handoff/1.0`) | Torna visível o que pode travar a retomada |
 | Critérios de aceite e gates | Missão e `docs/EVIDENCE.md` | Dá ao revisor uma régua estável |
 
 ## O que não viaja
@@ -34,40 +34,36 @@ Toda decisão que afeta escopo, custo, risco ou aceitação precisa estar regist
 ## Papéis na transferência
 
 - **Proprietário**: autoriza a troca de executor/ferramenta, confirma escopo e resolve decisões que só ele pode tomar.
-- **Controller/Revisor**: confere se o pacote de continuidade está completo e íntegro antes da retomada; registra o resultado do gate.
-- **Executor que sai**: atualiza estado, evidência e próximo passo; registra bloqueios e o que **não** foi feito.
-- **Executor que entra**: lê os registros canônicos antes de agir, confirma entendimento do próximo passo e só então executa. Divergência entre registros é bloqueio, não licença para improvisar.
+- **Controller/Revisor**: confere se o pacote de continuidade está completo e íntegro antes da retomada; não verifica evidência que ele próprio produziu.
+- **Executor que sai**: atualiza `.pcm/STATE.json`, evidência e próximo passo; registra bloqueios e o que **não** foi feito (`NOT_RUN`).
+- **Executor que entra**: lê os registros canônicos antes de agir, confirma entendimento do próximo passo e reporta divergências em vez de resolvê-las em silêncio. Handoff `ACCEPTED` nunca tem `acceptance.result: FAIL`.
 
 ## Procedimento
 
-1. **Congelar**: o executor que sai para de alterar o projeto e registra o ponto exato de parada (commit, arquivos tocados, testes executados ou `NOT_RUN`).
-2. **Inventariar**: listar missão vigente, estado, decisões abertas, evidências e pendências, usando `templates/handoff.json`.
-3. **Sanear**: remover segredos/dados privados dos registros; substituir afirmações por referências a evidência.
-4. **Transferir**: entregar acesso ao repositório e ao handoff. Nada essencial pode depender de canal fora do repositório.
-5. **Retomar**: o executor que entra lê missão → estado → último checkpoint → evidência, nessa ordem, e declara o próximo passo que entendeu.
+1. **Congelar**: o executor que sai para de alterar o projeto e registra o ponto exato de parada (commit/branch).
+2. **Inventariar**: listar missão vigente, estado, decisões abertas, evidências e pendências.
+3. **Sanear**: remover segredos/dados privados dos registros; substituir afirmações por referências a artefatos.
+4. **Transferir**: entregar acesso ao repositório e ao handoff. Nada essencial pode depender de canal lateral.
+5. **Retomar**: o executor que entra lê missão → `.pcm/STATE.json` → último checkpoint → evidência, nessa ordem.
 6. **Verificar**: o Controller/Revisor aplica os gates abaixo antes de autorizar trabalho novo.
 
 ## Gates de portabilidade
 
 | Gate | Pergunta | Evidência mínima |
 |---|---|---|
-| Estado legível | Um recém-chegado sabe onde parou e qual é o próximo passo? | `STATUS.md`/estado atualizados no último commit |
+| Estado legível | Um recém-chegado sabe onde parou e qual é o próximo passo? | `.pcm/STATE.json` atualizado e resumos derivados conferindo com ele |
 | Decisões rastreáveis | Toda decisão vigente aponta para missão ou ADR? | Links/IDs nos registros |
 | Evidência presente | Cada entrega declarada tem artefato verificável? | Manifesto de evidência completo |
 | Sem vazamento | Nenhum segredo ou dado privado nos registros? | Revisão do diff do handoff |
 | Autoridade clara | Papéis e limites do novo executor estão escritos? | `.pcm/ROLES.md` + missão |
 
-Resultados seguem a escala do PCM: `PASS`, `PARTIAL`, `FAIL`, `NOT_RUN`. `PARTIAL` exige registrar o que falta e quem resolve; `FAIL` bloqueia a retomada até correção; `NOT_RUN` nunca conta como aprovação.
+Resultados seguem a escala do PCM: `PASS`, `PARTIAL`, `FAIL`, `NOT_RUN`. Gate `BLOCKED` nunca é `PASS`. `PARTIAL` exige registrar o que falta e quem aceitou a lacuna.
 
 ## Recuperação quando algo não confere
 
-- **Registros divergentes** (estado diz uma coisa, evidência outra): pare, registre a divergência no checkpoint e peça decisão ao Controller/Revisor ou Proprietário. Não escolha silenciosamente uma versão.
-- **Contexto perdido** (sessão caiu sem handoff): reconstrua a partir do último commit e da evidência; marque como `NOT_RUN` tudo o que não puder ser confirmado e revalide antes de avançar. Ver `docs/RECOVERY.md`.
-- **Acesso faltando**: registre o bloqueio com o que falta e de quem depende; não contorne com cópias informais de dados.
-- **Escopo ambíguo na retomada**: volte à missão; se ela não responde, é decisão do Proprietário, não do executor.
+Se estado, missão e evidência divergirem, não retome sobre a divergência: siga `docs/RECOVERY.md` — congele, ache o último checkpoint válido, compare, reporte e só reconstrua o estado com decisão de quem tem autoridade. Resumo divergente do `STATE.json` se corrige no resumo.
 
 ## Limites
 
-- Portabilidade de registros **não** é garantia de resultado idêntico entre agentes ou ferramentas; ela garante que o ponto de partida, as regras e a evidência são os mesmos.
-- Este documento não valida reprodução independente por terceiros nem autoriza ativação operacional; esses marcos têm critérios próprios e permanecem fora do escopo aqui.
-- Arquivos desatualizados degradam a portabilidade silenciosamente: estado velho é pior que estado ausente, porque induz confiança indevida.
+- Portabilidade de registros não garante equivalência de comportamento entre agentes ou ferramentas.
+- Este documento não declara reprodução independente validada nem governança multiagêntica; essas validações estão fora do escopo atual (ver `STATUS.md`).
