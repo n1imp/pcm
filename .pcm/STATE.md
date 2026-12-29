@@ -6,7 +6,7 @@
 > O resumo público equivalente é [`STATUS.md`](../STATUS.md), também derivado.
 
 - **Projeto:** PCM — Project Continuity Mechanism
-- **Versão publicada:** `v0.1.0` (sem nova tag na fechamento PUB-09)
+- **Versão publicada:** `v0.1.0` (sem nova tag no fechamento PUB-09)
 - **Missão ativa:** nenhuma (`active_mission: null`).
 - **Estado:** ver `status`, `checkpoint`, `blocked` e `next` em `STATE.json`
 - **Próximo passo:** `DEFINE_MISSION` — definir a próxima missão (PUB-09 concluída; sem missão ativa, não há `EXECUTE`).

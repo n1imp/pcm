@@ -40,7 +40,7 @@ Toda transição **MUST** registrar: estado anterior, estado novo, papel respons
 
 Os schemas impõem mecanicamente os pares permitidos da seção 1: não há `PROPOSED` → `ACCEPTED` direto. No estado do projeto, `READY` (sem missão ativa) exige `next: DEFINE_MISSION`; `EXECUTE`/`REVIEW` só com missão ativa.
 
-## 2. Transições do projeto (`STATE.json`)
+## 2. Ciclo de vida do estado (`STATE.json`)
 
 Estados do projeto: `READY` (sem missão ativa, pronto para definir/autorizar), `ACTIVE` (missão `IN_PROGRESS` ou `UNDER_REVIEW`), `BLOCKED` (missão ativa bloqueada ou bloqueio de projeto), `PAUSED` (pausa deliberada registrada pelo Proprietário) e `ARCHIVED` (projeto encerrado; somente leitura).
 
