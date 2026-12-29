@@ -1,0 +1,14 @@
+{
+  "schema": "pcm-state/1.0",
+  "project": "pcm",
+  "status": "READY",
+  "checkpoint": "pcm-000000",
+  "baseline": { "branch": "main", "commit": null },
+  "active_mission": null,
+  "blocked": [],
+  "next": "DEFINE_MISSION",
+  "migrated_from": ".pcm/STATE.md",
+  "updated_at": "2026-12-29T14:42:00Z",
+  "updated_by_role": "controller_reviewer",
+  "_uso": "Fonte canônica do estado (PUB-08). STATUS.md e .pcm/STATE.md são apenas resumos derivados; em divergência, vale este arquivo."
+}
