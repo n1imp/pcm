@@ -1,0 +1,26 @@
+{
+  "schema": "pcm-evidence/1.0",
+  "mission": "MIS-0001",
+  "state_reference": { "branch": "main", "commit": null },
+  "artifacts": [
+    {
+      "id": "EV-0001",
+      "criterion": "AC-01",
+      "kind": "artifact",
+      "reference": "examples/minimal-project/sample-artifact.txt",
+      "hash": null,
+      "result": "PASS",
+      "status": "VERIFIED",
+      "produced_by_role": "executor",
+      "verified_by_role": "controller_reviewer",
+      "conditions": "Inspeção direta do arquivo sintético na baseline main; conteúdo esperado: hello pcm.",
+      "sanitized": true,
+      "valid_until": null,
+      "not_run_reason": null
+    }
+  ],
+  "not_run": [],
+  "gaps": [],
+  "generated_by_role": "executor",
+  "generated_at": "2026-01-01T10:00:00Z"
+}
