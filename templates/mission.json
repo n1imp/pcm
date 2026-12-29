@@ -1,0 +1,27 @@
+{
+  "schema": "pcm-mission/1.0",
+  "id": "MIS-0001",
+  "title": "Título curto da missão",
+  "objective": "Resultado observável que a missão deve produzir.",
+  "scope": ["Item incluído 1", "Item incluído 2"],
+  "out_of_scope": ["Item explicitamente excluído"],
+  "acceptance_criteria": [
+    { "id": "AC-01", "description": "Critério verificável 1.", "required": true },
+    { "id": "AC-02", "description": "Critério verificável 2.", "required": false }
+  ],
+  "expected_evidence": [
+    { "criterion_id": "AC-01", "description": "Artefato ou saída que comprova AC-01.", "verification": "Controlador/Revisor confere o artefato bruto na baseline registrada." }
+  ],
+  "limits": {
+    "prohibited_without_authorization": ["Mudança material de escopo", "Efeito externo não listado", "Acesso a dados privados"],
+    "allowed_external_effects": []
+  },
+  "authorization": null,
+  "status": "PROPOSED",
+  "closure_reason": null,
+  "baseline": { "branch": "main", "commit": null },
+  "transitions": [
+    { "from": null, "to": "PROPOSED", "by_role": "controller_reviewer", "at": "2026-01-01T00:00:00Z", "reason": "Missão proposta; aguardando autorização do Proprietário." }
+  ],
+  "_uso": "Template de missão pcm-mission/1.0 (ver schemas/mission.schema.json e spec/CONTRACTS.md). Status possíveis: PROPOSED, AUTHORIZED, IN_PROGRESS, BLOCKED, UNDER_REVIEW, ACCEPTED, CLOSED. authorization só é preenchida pelo Proprietário (by_role: owner); sem autorização, a missão MUST NOT sair de PROPOSED. closure_reason (partial|failed|cancelled|superseded) só em CLOSED. Remova _uso ao instanciar."
+}
