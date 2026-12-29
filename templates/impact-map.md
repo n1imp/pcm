@@ -40,6 +40,13 @@ Regra: evidência produzida antes da mudança não cobre o estado posterior a el
 ## Riscos e mitigação
 
 | Risco | Probabilidade/impacto | Como será percebido | Mitigação ou contingência |
+
+
+## Conformidade PCM
+
+- Papéis: `owner` | `controller_reviewer` | `executor`; autor do mapa e revisor devem ser distintos quando o impacto for médio ou maior.
+- Para cada gate/evidência afetado, registrar o novo estado esperado: `PASS` | `PARTIAL` | `FAIL` | `NOT_RUN`, ou estabelecimento `NOT_ESTABLISHED` | `NOT_ACTIVATED` | `BLOCKED` (ver `spec/GATES.md`). Evidência `VERIFIED` invalidada pela mudança volta a exigir conferência; não se mantém `VERIFIED` por inércia.
+- Se o mapa revelar mudança material de escopo, a execução aguarda nova autorização do Proprietário (ver `spec/GOVERNANCE.md`).
 |---|---|---|---|
 | | | | |
 
