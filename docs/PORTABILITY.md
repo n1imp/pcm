@@ -20,8 +20,8 @@ Toda decisão que afeta escopo, custo, risco ou aceitação precisa estar regist
 | Estado atual e próximo passo | `STATUS.md` / `.pcm/STATE.md` | Permite retomar sem redescobrir o ponto de parada |
 | Decisões e alternativas rejeitadas | ADR (`templates/ADR.md`) | Evita repetir discussões encerradas |
 | Papéis e autoridade | `.pcm/ROLES.md` | Define quem decide, quem executa, quem revisa |
-| Evidência de cada entrega | Manifesto de evidência (`templates/EVIDENCE-MANIFEST.md`) | Sustenta gates sem confiar em afirmações |
-| Riscos, bloqueios e pendências | Checkpoint / handoff | Torna visível o que pode travar a retomada |
+| Evidência de cada entrega | Manifesto de evidência (`templates/evidence-manifest.json`) | Sustenta gates sem confiar em afirmações |
+| Riscos, bloqueios e pendências | Checkpoint (`templates/checkpoint.json`) / handoff (`templates/handoff.json`) | Torna visível o que pode travar a retomada |
 | Critérios de aceite e gates | Missão e `docs/EVIDENCE.md` | Dá ao revisor uma régua estável |
 
 ## O que não viaja
@@ -41,7 +41,7 @@ Toda decisão que afeta escopo, custo, risco ou aceitação precisa estar regist
 ## Procedimento
 
 1. **Congelar**: o executor que sai para de alterar o projeto e registra o ponto exato de parada (commit, arquivos tocados, testes executados ou `NOT_RUN`).
-2. **Inventariar**: listar missão vigente, estado, decisões abertas, evidências e pendências, usando `templates/HANDOFF.md`.
+2. **Inventariar**: listar missão vigente, estado, decisões abertas, evidências e pendências, usando `templates/handoff.json`.
 3. **Sanear**: remover segredos/dados privados dos registros; substituir afirmações por referências a evidência.
 4. **Transferir**: entregar acesso ao repositório e ao handoff. Nada essencial pode depender de canal fora do repositório.
 5. **Retomar**: o executor que entra lê missão → estado → último checkpoint → evidência, nessa ordem, e declara o próximo passo que entendeu.
