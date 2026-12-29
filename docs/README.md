@@ -15,11 +15,11 @@ Guias práticos do PCM. **A spec normativa fica em [`../spec/`](../spec/PCM-SPEC
 | Tema | Documento | Spec relacionada |
 |---|---|---|
 | Evidência bruta, REPORTED × VERIFIED | [EVIDENCE.md](./EVIDENCE.md) | `spec/CONTRACTS.md`, `spec/GATES.md` |
-| Validação de artefatos e gates | [VALIDATION.md](./VALIDATION.md) | `spec/GATES.md`, `schemas/` |
+| Estado da validação e gates | [VALIDATION-STATUS.md](./VALIDATION-STATUS.md) | `spec/GATES.md`, `schemas/` |
 | Mudança de escopo/arquitetura | [CHANGE-MANAGEMENT.md](./CHANGE-MANAGEMENT.md) | `spec/GOVERNANCE.md` |
 | Interrupção e retomada | [RECOVERY.md](./RECOVERY.md) | `spec/LIFECYCLE.md` |
 | Portabilidade entre agentes/ferramentas | [PORTABILITY.md](./PORTABILITY.md) | `spec/PCM-SPEC.md` |
-| Release e tags | [RELEASE.md](./RELEASE.md) | `spec/VERSIONING.md` |
+| Release e tags | [RELEASE-CHECKLIST.md](./RELEASE-CHECKLIST.md) | `spec/VERSIONING.md` |
 
 ## Referência normativa e artefatos
 
