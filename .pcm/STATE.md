@@ -1,34 +1,13 @@
-# Estado do projeto — PCM
+# Estado do projeto — PCM (resumo)
 
-## Objetivo
+> **Fonte canônica:** [`.pcm/STATE.json`](./STATE.json) (`pcm-state/1.0`).
+> Este arquivo é apenas um resumo legível, derivado do `STATE.json`.
+> Em caso de divergência, vale o `STATE.json`; corrija este resumo, nunca o contrário.
+> O resumo público equivalente é [`STATUS.md`](../STATUS.md), também derivado.
 
-Descrever o objetivo atual do projeto e o resultado que se espera alcançar nesta fase.
-
-- **Objetivo:**
-
-## Estado atual
-
-Registrar, de forma factual, o que já foi feito, o que está em andamento e o que ainda não foi iniciado.
-
-- **Estado atual:**
-- **Última atualização:**
-
-## Checkpoint
-
-Identificar o último ponto verificado do projeto, com a evidência correspondente (commit, arquivo, teste ou registro).
-
-- **Checkpoint:**
-- **Evidência:**
-
-## Próxima missão aguardando autorização
-
-Descrever a próxima missão proposta. Ela só deve ser executada após autorização explícita do Proprietário.
-
-- **Próxima missão:**
-- **Autorização:** aguardando autorização
-
-## Bloqueios
-
-Listar impedimentos que afetam o avanço do projeto, ou registrar explicitamente que não há bloqueios.
-
-- **Bloqueios:** nenhum registrado
+- **Projeto:** PCM — Project Continuity Mechanism
+- **Versão publicada:** `v0.1.0` (sem nova tag na consolidação PUB-08)
+- **Missão ativa:** PUB-08 — consolidação de contratos, schemas e versionamento
+- **Estado:** ver `status`, `checkpoint`, `blocked` e `next` em `STATE.json`
+- **Bloqueios:** nenhum registrado no `STATE.json`
+- **Fora do escopo (não avançado):** ativação, Regression Guard, validação multiagêntica e reprodução independente
