@@ -1,56 +1,22 @@
 {
-  "_uso": "Transferência entre sessões, agentes ou ferramentas: nada essencial pode depender da conversa anterior. Quem sai congela e registra; quem entra lê missão, estado, último checkpoint e evidência — nessa ordem — e declara o próximo passo entendido antes de agir. Sem segredos nem dados privados. Ver docs/PORTABILITY.md.",
-  "mission": "<referência à missão vigente, com escopo e fora de escopo>",
-  "from_role": "<papel de quem entrega>",
-  "to_role": "<papel de quem recebe>",
-  "state_reference": {
-    "branch": "<branch>",
-    "commit": "<hash do ponto exato de parada>",
-    "status_file": "<STATUS.md ou .pcm/STATE.md>",
-    "last_valid_checkpoint": "<referência ao checkpoint válido mais recente>"
-  },
-  "done": [
-    "<o que foi concluído, com evidência apontada>"
-  ],
-  "not_done": [
-    "<o que não foi feito e por quê>"
-  ],
-  "gates": [
-    {
-      "gate": "<nome/critério>",
-      "result": "PASS | PARTIAL | FAIL | NOT_RUN",
-      "evidence": "<referência no manifesto de evidência>",
-      "gaps": "<lacunas quando PARTIAL, com dono>"
-    }
-  ],
-  "open_decisions": [
-    {
-      "decision": "<decisão pendente>",
-      "decided_by_role": "<quem tem autoridade>",
-      "blocks_next": "<true/false>"
-    }
-  ],
-  "blockers": [
-    "<bloqueio e de quem depende>"
-  ],
-  "divergences": [
-    "<divergência entre registros — quem entra não resolve em silêncio; reporta ao Controller/Revisor ou Proprietário>"
-  ],
-  "access": "<acessos necessários e onde são concedidos, sem copiar segredos>",
-  "next": {
-    "action": "<próxima ação exata de quem recebe>",
-    "owner_role": "<papel responsável>",
-    "entry_conditions": "<o que precisa estar verdade para começar>",
-    "read_first": [
-      "<missão>",
-      "<estado>",
-      "<último checkpoint>",
-      "<evidência>"
-    ]
-  },
-  "acceptance": {
-    "received_by_role": "<quem confirmou a leitura, ou null>",
-    "understood_next_step": "<próximo passo como entendido por quem entra, ou null>",
-    "portability_gates": "PASS | PARTIAL | FAIL | NOT_RUN — ver gates em docs/PORTABILITY.md"
-  }
+  "schema": "pcm-handoff/1.0",
+  "id": "HO-0001",
+  "mission": "MIS-0001",
+  "status": "PREPARED",
+  "from_role": "executor",
+  "to_role": "controller_reviewer",
+  "baseline": { "branch": "main", "commit": null },
+  "state_summary": "Onde o projeto está, em termos factuais, referenciando STATE.json e o último checkpoint válido.",
+  "done_verified": ["O que foi concluído e conferido por papel distinto, com evidência apontada."],
+  "done_reported": ["O que foi concluído segundo quem entrega, ainda apenas REPORTED."],
+  "pending": ["O que não foi feito e por quê."],
+  "blockers": ["Bloqueio vigente, impacto e quem pode desbloquear."],
+  "risks": ["Risco conhecido para quem retoma."],
+  "next_authorized_step": "Próximo passo dentro da autorização vigente; handoff não amplia autorização.",
+  "references": [".pcm/STATE.json", "checkpoint pcm-000001", "manifesto de evidência da missão"],
+  "authorization_limits": ["Limite vigente que quem recebe MUST NOT ultrapassar sem nova autorização do Proprietário."],
+  "acceptance": null,
+  "created_at": "2026-01-01T00:00:00Z",
+  "supersedes": null,
+  "_uso": "Transferência entre sessões, agentes ou ferramentas (schemas/handoff.schema.json): nada essencial pode depender da conversa anterior. Quem sai congela e registra; quem recebe só marca ACCEPTED após reconstruir o contexto apenas com os artefatos e conferir a baseline, registrando acceptance com result PASS | PARTIAL | FAIL | NOT_RUN. Se não conseguir retomar, registra REJECTED com as lacunas em acceptance.notes. status: PREPARED | SENT | ACCEPTED | REJECTED | SUPERSEDED. Papéis: owner | controller_reviewer | executor. Sem dados pessoais ou segredos. Remova _uso ao instanciar."
 }
