@@ -39,9 +39,10 @@
     "_uso": { "type": "string" }
   },
   "allOf": [
-    { "if": { "properties": { "status": { "const": "READY" } } }, "then": { "properties": { "active_mission": { "type": "null" }, "blocked": { "maxItems": 0 } } } },
-    { "if": { "properties": { "status": { "const": "ACTIVE" } } }, "then": { "properties": { "active_mission": { "type": "string" }, "blocked": { "maxItems": 0 } } } },
+    { "if": { "properties": { "status": { "const": "READY" } } }, "then": { "properties": { "active_mission": { "type": "null" }, "blocked": { "maxItems": 0 }, "next": { "const": "DEFINE_MISSION" } } } },
+    { "if": { "properties": { "status": { "const": "ACTIVE" } } }, "then": { "properties": { "active_mission": { "type": "string" }, "blocked": { "maxItems": 0 }, "next": { "enum": ["AWAIT_AUTHORIZATION", "EXECUTE", "REVIEW"] } } } },
     { "if": { "properties": { "status": { "const": "BLOCKED" } } }, "then": { "properties": { "active_mission": { "type": "string" }, "blocked": { "minItems": 1 }, "next": { "const": "UNBLOCK" } } } },
+    { "if": { "properties": { "status": { "const": "PAUSED" } } }, "then": { "properties": { "next": { "enum": ["NONE", "AWAIT_AUTHORIZATION"] } } } },
     { "if": { "properties": { "status": { "const": "ARCHIVED" } } }, "then": { "properties": { "active_mission": { "type": "null" }, "blocked": { "maxItems": 0 }, "next": { "const": "NONE" } } } }
   ]
 }

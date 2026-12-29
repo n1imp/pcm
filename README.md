@@ -43,6 +43,8 @@ Veja [WORKFLOW.md](WORKFLOW.md) para o fluxo completo: autorização → spec �
 
 Papéis `owner` | `controller_reviewer` | `executor`; missão `PROPOSED -> AUTHORIZED -> IN_PROGRESS -> UNDER_REVIEW -> ACCEPTED` (com `BLOCKED`/`CLOSED`); evidência `REPORTED` → `VERIFIED` por papel distinto; resultado `PASS` | `PARTIAL` | `FAIL` | `NOT_RUN`. Encerrar não é aprovar e `PARTIAL` não vira `PASS`.
 
+Versões em eixos distintos e compatíveis: a release publicada é `v0.1.0`; o protocolo e os schemas são `pcm/1.0` (`pcm-*/1.0`). Para adotar, copie somente `starter/.pcm/` para a raiz do projeto adotante (mesmo caminho de `docs/INSTALLATION.md`).
+
 ## Fora de escopo atual
 
 Ativação operacional automática, Regression Guard, governança multiagêntica e reprodução independente não fazem parte desta versão. Nenhuma tag nova é criada por aprofundamento de conteúdo; release é decisão do Proprietário (ver `spec/VERSIONING.md`).

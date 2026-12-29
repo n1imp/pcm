@@ -5,7 +5,7 @@
 > é o resumo legível equivalente. Em divergência, vale o `STATE.json`.
 
 - **Versão publicada:** `v0.1.0`. A `main` contém trabalho posterior
-  (PUB-07 e PUB-08) **sem nova tag**.
+  (PUB-07, PUB-08 e PUB-09) **sem nova tag**.
 - **Estado canônico:** `READY`, sem missão ativa, sem bloqueios,
   próximo passo `DEFINE_MISSION` (ver `.pcm/STATE.json`).
 
@@ -20,6 +20,12 @@ Estão disponíveis neste repositório:
 - os templates em `templates/`;
 - o starter em `starter/.pcm/`;
 - os exemplos em `examples/`, com matriz de rastreabilidade em `examples/README.md`.
+
+## Fechamento PUB-09 (na `main`, sem nova tag)
+
+- Divergências restantes harmonizadas sem novas funcionalidades: `READY` exige `next: DEFINE_MISSION` e sem missão ativa não há `EXECUTE`/`REVIEW`; transições de missão aceitam só os pares do ciclo de vida (sem `PROPOSED` → `ACCEPTED` direto).
+- Versões compatíveis e em eixos distintos: release publicada `v0.1.0`, protocolo/schemas `pcm/1.0` (`pcm-*/1.0`); nenhuma tag `v0.2.0` foi criada.
+- README, starter e instalação descrevem o mesmo caminho: copiar somente `starter/.pcm/` para a raiz do projeto adotante.
 
 ## Consolidação PUB-08 (na `main`, sem nova tag)
 

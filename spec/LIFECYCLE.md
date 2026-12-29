@@ -38,7 +38,9 @@ PROPOSED -> AUTHORIZED -> IN_PROGRESS -> UNDER_REVIEW -> ACCEPTED
 
 Toda transição **MUST** registrar: estado anterior, estado novo, papel responsável, instante (ISO 8601 com fuso ou UTC), motivo e referência à evidência ou autorização que a sustenta. O histórico de transições é append-only.
 
-## 2. Ciclo de vida do estado do projeto (`STATE.json`)
+Os schemas impõem mecanicamente os pares permitidos da seção 1: não há `PROPOSED` → `ACCEPTED` direto. No estado do projeto, `READY` (sem missão ativa) exige `next: DEFINE_MISSION`; `EXECUTE`/`REVIEW` só com missão ativa.
+
+## 2. Transições do projeto (`STATE.json`)
 
 Estados do projeto: `READY` (sem missão ativa, pronto para definir/autorizar), `ACTIVE` (missão `IN_PROGRESS` ou `UNDER_REVIEW`), `BLOCKED` (missão ativa bloqueada ou bloqueio de projeto), `PAUSED` (pausa deliberada registrada pelo Proprietário) e `ARCHIVED` (projeto encerrado; somente leitura).
 

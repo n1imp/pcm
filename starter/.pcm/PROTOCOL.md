@@ -1,6 +1,6 @@
 # PROTOCOL — Protocolo local PCM
 
-> Protocolo local PCM v0.1, alinhado ao PCM `pcm/1.0`. A spec normativa completa vive no repositório do PCM (`spec/PCM-SPEC.md`, `LIFECYCLE`, `GOVERNANCE`, `CONTRACTS`, `GATES`, `VERSIONING`); este arquivo é o resumo operacional que todo agente MUST ler ao entrar neste projeto. Em conflito, prevalece a spec.
+> Protocolo local PCM v0.1.0, alinhado ao PCM `pcm/1.0`. A spec normativa completa vive no repositório do PCM (`spec/PCM-SPEC.md`, `LIFECYCLE`, `GOVERNANCE`, `CONTRACTS`, `GATES`, `VERSIONING`); este arquivo é o resumo operacional que todo agente MUST ler ao entrar neste projeto. Em conflito, prevalece a spec.
 
 ## Antes de qualquer trabalho
 

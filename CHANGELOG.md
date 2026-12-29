@@ -2,6 +2,12 @@
 
 Todas as alterações relevantes deste projeto serão registradas neste arquivo.
 
+## Não publicado — PUB-09 (fechamento, sem nova tag)
+
+- Harmonização de contratos/schemas/transições: `READY` sem missão ativa exige `DEFINE_MISSION` (sem `READY` + `EXECUTE`); pares de transição de missão restritos ao ciclo de vida (sem `PROPOSED` → `ACCEPTED` direto).
+- Resumos de estado, README, starter e instalação uniformizados; rastreabilidade dos exemplos conferida.
+- Sem novas funcionalidades, sem dados privados, sem exclusões e sem tag `v0.2.0`: a versão publicada continua `v0.1.0` e o protocolo/schemas continuam `pcm/1.0`.
+
 ## Não publicado — PUB-08 (consolidação, sem nova tag)
 
 Consolidação de contratos, schemas e versionamento sobre a `main`, mantendo
