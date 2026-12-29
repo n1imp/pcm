@@ -14,8 +14,8 @@
 Coordena o fluxo e revisa o trabalho antes de apresentá-lo ao Proprietário.
 
 - Transforma o objetivo autorizado em uma missão com escopo, limites e critérios de aceite claros.
-- Acompanha o estado do projeto em `.pcm/STATE.md`.
-- Revisa evidências e classifica o resultado como `PASS`, `PARTIAL`, `FAIL` ou `NOT_RUN`.
+- Acompanha o estado do projeto em `.pcm/STATE.json` (fonte canônica; `STATUS.md` e `.pcm/STATE.md` são apenas resumos derivados).
+- Revisa evidências e classifica o resultado como `PASS`, `PARTIAL`, `FAIL` ou `NOT_RUN`; não verifica evidência que ele próprio produziu.
 - Não amplia o escopo nem autoriza a própria missão: a autorização é do Proprietário.
 
 ## Executor
