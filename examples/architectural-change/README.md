@@ -25,3 +25,16 @@ Este é um exemplo **sintético** de como registrar uma mudança arquitetural no
 - A ADR substituída não é apagada: ela permanece no histórico, marcada como substituída e apontando para a nova decisão.
 
 > Este exemplo ilustra o registro esperado de um change request arquitetural. Ele não representa uma decisão real deste repositório nem evidência de ativação operacional do PCM.
+
+
+## Artefatos deste exemplo
+
+Todos sintéticos:
+
+| Arquivo | Papel no exemplo |
+|---|---|
+| [`ADR-0001.md`](./ADR-0001.md) | Decisão original, status `SUPERSEDED`, preservada como histórico |
+| [`ADR-0002.md`](./ADR-0002.md) | Decisão vigente, status `ACCEPTED`, que substitui ADR-0001 (`supersedes`) |
+| [`impact-map.md`](./impact-map.md) | Impacto por área com gates em `NOT_ACTIVATED`/`NOT_RUN`/`PARTIAL`/`NOT_ESTABLISHED` e donos |
+
+A leitura é: change request → mapa de impacto → ADR nova substituindo a anterior. Nenhum gate afetado herda `PASS`, e a ADR aceita não é, sozinha, autorização de execução.
