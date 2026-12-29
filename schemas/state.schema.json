@@ -8,47 +8,20 @@
   "required": ["schema", "project", "status", "checkpoint", "baseline", "active_mission", "blocked", "next"],
   "properties": {
     "schema": { "const": "pcm-state/1.0" },
-    "project": { "type": "string", "minLength": 1, "description": "Identificador ou nome curto do projeto." },
+    "project": { "type": "string", "minLength": 1 },
     "status": { "enum": ["READY", "ACTIVE", "BLOCKED", "PAUSED", "ARCHIVED"] },
-    "checkpoint": { "type": "string", "pattern": "^pcm-[0-9]{6}$", "description": "Checkpoint vigente, ex.: pcm-000001." },
-    "baseline": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["branch", "commit"],
-      "properties": {
-        "branch": { "type": ["string", "null"], "minLength": 1 },
-        "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,64}$" }
-      }
-    },
+    "checkpoint": { "type": "string", "pattern": "^pcm-[0-9]{6}$" },
+    "baseline": { "type": "object", "additionalProperties": false, "required": ["branch", "commit"], "properties": { "branch": { "type": ["string", "null"], "minLength": 1 }, "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,64}$" } } },
     "active_mission": { "type": ["string", "null"], "pattern": "^MIS-[0-9]{4,}$" },
-    "blocked": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["id", "description", "unblocked_by_role", "since"],
-        "properties": {
-          "id": { "type": "string", "pattern": "^BLK-[0-9]{4,}$" },
-          "description": { "type": "string", "minLength": 1 },
-          "unblocked_by_role": { "enum": ["owner", "controller_reviewer", "executor"] },
-          "since": { "type": "string", "format": "date-time" }
-        }
-      }
-    },
+    "blocked": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "description", "unblocked_by_role", "since"], "properties": { "id": { "type": "string", "pattern": "^BLK-[0-9]{4,}$" }, "description": { "type": "string", "minLength": 1 }, "unblocked_by_role": { "enum": ["owner", "controller_reviewer", "executor"] }, "since": { "type": "string", "format": "date-time" } } } },
     "next": { "enum": ["DEFINE_MISSION", "AWAIT_AUTHORIZATION", "EXECUTE", "REVIEW", "UNBLOCK", "NONE"] },
     "updated_at": { "type": "string", "format": "date-time" },
     "updated_by_role": { "enum": ["owner", "controller_reviewer", "executor"] },
     "migrated_from": { "type": "string", "minLength": 1 },
-    "_uso": { "type": "string", "description": "Nota de uso em templates; remover ao instanciar." }
+    "_uso": { "type": "string" }
   },
   "allOf": [
-    {
-      "if": { "properties": { "status": { "const": "READY" } } },
-      "then": { "properties": { "active_mission": { "type": "null" } } }
-    },
-    {
-      "if": { "properties": { "status": { "enum": ["ACTIVE", "BLOCKED"] } } },
-      "then": { "properties": { "active_mission": { "type": "string" } } }
-    }
+    { "if": { "properties": { "status": { "const": "READY" } } }, "then": { "properties": { "active_mission": { "type": "null" } } } },
+    { "if": { "properties": { "status": { "enum": ["ACTIVE", "BLOCKED"] } } }, "then": { "properties": { "active_mission": { "type": "string" } } } }
   ]
 }
