@@ -1,2 +1,11 @@
-{"schema":"pcm-state/1.0","project":"example-project","checkpoint":"pcm-000001","baseline":{"commit":null},"status":"READY","active_mission":null,"blocked":[],"next":"DEFINE_MISSION"}
-
+{
+  "schema": "pcm-state/1.0",
+  "project": "example-project",
+  "status": "READY",
+  "checkpoint": "pcm-000001",
+  "baseline": { "branch": "main", "commit": null },
+  "active_mission": null,
+  "blocked": [],
+  "next": "DEFINE_MISSION",
+  "_uso": "Estado inicial de um projeto com PCM instalado (schemas/state.schema.json). status: READY | ACTIVE | BLOCKED | PAUSED | ARCHIVED. next: DEFINE_MISSION | AWAIT_AUTHORIZATION | EXECUTE | REVIEW | UNBLOCK | NONE. Ao instalar: troque project, registre baseline.commit real e crie o checkpoint pcm-000001. STATE.json é atualizado na mesma operação que muda missão ativa, checkpoint vigente ou bloqueios. Remova _uso ao instanciar."
+}
