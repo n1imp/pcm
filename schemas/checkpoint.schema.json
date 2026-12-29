@@ -2,59 +2,39 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pcm-checkpoint/1.0",
   "title": "PCM Checkpoint",
-  "description": "Fotografia verificável do estado em um instante. Ver spec/LIFECYCLE.md e spec/GATES.md.",
-  "type": "object",
-  "additionalProperties": false,
+  "description": "Fotografia verificável do estado em um instante. Gate BLOCKED/NOT_ACTIVATED/NOT_ESTABLISHED nunca tem result PASS. Ver spec/LIFECYCLE.md, spec/GATES.md e spec/CONFORMANCE.md.",
+  "type": "object", "additionalProperties": false,
   "required": ["schema", "id", "mission", "status", "baseline", "summary", "verified", "reported", "blockers", "gates", "next_authorized_step", "recorded_by_role", "recorded_at"],
   "properties": {
     "schema": { "const": "pcm-checkpoint/1.0" },
     "id": { "type": "string", "pattern": "^pcm-[0-9]{6}$" },
     "mission": { "type": ["string", "null"], "pattern": "^MIS-[0-9]{4,}$" },
     "status": { "enum": ["VALID", "SUPERSEDED", "INVALID"] },
-    "baseline": {
-      "type": "object", "additionalProperties": false,
-      "required": ["branch", "commit"],
-      "properties": {
-        "branch": { "type": ["string", "null"], "minLength": 1 },
-        "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,64}$" }
-      }
-    },
+    "baseline": { "type": "object", "additionalProperties": false, "required": ["branch", "commit"], "properties": { "branch": { "type": ["string", "null"], "minLength": 1 }, "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,64}$" } } },
     "summary": { "type": "string", "minLength": 1, "description": "Resumo factual do estado; sem transformar PARTIAL em PASS." },
     "verified": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Itens com evidência VERIFIED." },
     "reported": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Itens apenas REPORTED, ainda não conferidos." },
-    "blockers": {
-      "type": "array",
-      "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "description", "unblocked_by_role"],
-        "properties": {
-          "id": { "type": "string", "pattern": "^BLK-[0-9]{4,}$" },
-          "description": { "type": "string", "minLength": 1 },
-          "unblocked_by_role": { "enum": ["owner", "controller_reviewer", "executor"] }
-        }
-      }
-    },
-    "gates": {
-      "type": "array",
-      "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "required", "establishment", "result", "evidence_reference", "recorded_by_role", "recorded_at"],
-        "properties": {
-          "id": { "type": "string", "minLength": 1 },
-          "required": { "type": "boolean" },
-          "establishment": { "enum": ["ESTABLISHED", "NOT_ESTABLISHED", "NOT_ACTIVATED", "BLOCKED"] },
-          "result": { "type": ["string", "null"], "enum": ["PASS", "PARTIAL", "FAIL", "NOT_RUN", null] },
-          "evidence_reference": { "type": ["string", "null"] },
-          "recorded_by_role": { "enum": ["owner", "controller_reviewer", "executor"] },
-          "recorded_at": { "type": "string", "format": "date-time" },
-          "notes": { "type": "string" }
-        },
-        "allOf": [
-          { "if": { "properties": { "establishment": { "const": "ESTABLISHED" } } }, "then": { "properties": { "result": { "type": "string" } } } },
-          { "if": { "properties": { "result": { "enum": ["PASS", "PARTIAL", "FAIL"] } } }, "then": { "properties": { "evidence_reference": { "type": "string", "minLength": 1 } } } }
-        ]
-      }
-    },
+    "blockers": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["id", "description", "unblocked_by_role"], "properties": { "id": { "type": "string", "pattern": "^BLK-[0-9]{4,}$" }, "description": { "type": "string", "minLength": 1 }, "unblocked_by_role": { "enum": ["owner", "controller_reviewer", "executor"] } } } },
+    "gates": { "type": "array", "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "required", "establishment", "result", "evidence_reference", "recorded_by_role", "recorded_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" },
+        "establishment": { "enum": ["ESTABLISHED", "NOT_ESTABLISHED", "NOT_ACTIVATED", "BLOCKED"] },
+        "result": { "type": ["string", "null"], "enum": ["PASS", "PARTIAL", "FAIL", "NOT_RUN", null] },
+        "evidence_reference": { "type": ["string", "null"], "minLength": 1 },
+        "recorded_by_role": { "enum": ["owner", "controller_reviewer", "executor"] },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "establishment": { "const": "ESTABLISHED" } } }, "then": { "properties": { "result": { "enum": ["PASS", "PARTIAL", "FAIL", "NOT_RUN"] } } } },
+        { "if": { "properties": { "establishment": { "enum": ["BLOCKED", "NOT_ACTIVATED", "NOT_ESTABLISHED"] } } }, "then": { "properties": { "result": { "enum": ["NOT_RUN", null] } } } },
+        { "if": { "properties": { "result": { "enum": ["PASS", "PARTIAL", "FAIL"] } } }, "then": { "properties": { "establishment": { "const": "ESTABLISHED" }, "evidence_reference": { "type": "string" } } } },
+        { "if": { "properties": { "result": { "const": "PASS" } } }, "then": { "properties": { "establishment": { "const": "ESTABLISHED" }, "evidence_reference": { "type": "string" } } } }
+      ]
+    } },
     "next_authorized_step": { "type": "string", "minLength": 1 },
     "recorded_by_role": { "enum": ["owner", "controller_reviewer", "executor"] },
     "recorded_at": { "type": "string", "format": "date-time" },
