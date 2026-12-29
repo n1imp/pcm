@@ -1,1 +1,52 @@
-{"checkpoint":"pcm-000001"}
+{
+  "checkpoint": "pcm-000001",
+  "_uso": "Copie este template a cada ponto de parada. Checkpoint válido é aquele cujo estado, gates e evidência conferem entre si e com o histórico. Sem segredos nem dados privados. Ver docs/RECOVERY.md e docs/PORTABILITY.md.",
+  "mission": "<referência à missão vigente>",
+  "recorded_by_role": "<Proprietário | Controller/Revisor | Executor>",
+  "state_reference": {
+    "branch": "<branch>",
+    "commit": "<hash do estado registrado>",
+    "status_file": "<STATUS.md ou .pcm/STATE.md atualizado neste checkpoint>"
+  },
+  "done": [
+    "<o que foi concluído desde o checkpoint anterior, com referência a artefato/commit>"
+  ],
+  "not_done": [
+    "<o que estava previsto e não foi feito, e por quê>"
+  ],
+  "gates": [
+    {
+      "gate": "<nome/critério>",
+      "result": "PASS | PARTIAL | FAIL | NOT_RUN",
+      "evidence": "<referência ao artefato no manifesto de evidência>",
+      "verified_by_role": "<papel distinto de quem executou, ou null se ainda apenas reportado>",
+      "gaps": "<lacunas quando PARTIAL; dono e próximo passo>"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "<decisão tomada>",
+      "decided_by_role": "<quem tinha autoridade>",
+      "reference": "<ADR, solicitação de mudança ou registro>"
+    }
+  ],
+  "blockers": [
+    {
+      "blocker": "<o que trava>",
+      "depends_on": "<quem/o quê destrava>",
+      "since": "<referência temporal do registro>"
+    }
+  ],
+  "divergences": [
+    "<divergência entre missão, estado, evidência e artefatos — reportar, nunca resolver em silêncio>"
+  ],
+  "risks": [
+    "<risco relevante para a retomada>"
+  ],
+  "next_step": {
+    "action": "<próxima ação exata>",
+    "owner_role": "<papel responsável>",
+    "entry_conditions": "<o que precisa estar verdade para começar>"
+  },
+  "handoff": "<referência ao handoff, se houver troca de executor/sessão, ou null>"
+}
