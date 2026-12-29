@@ -7,5 +7,7 @@
   "active_mission": null,
   "blocked": [],
   "next": "DEFINE_MISSION",
-  "_uso": "Estado inicial de um projeto com PCM instalado (schemas/state.schema.json). status: READY | ACTIVE | BLOCKED | PAUSED | ARCHIVED. next: DEFINE_MISSION | AWAIT_AUTHORIZATION | EXECUTE | REVIEW | UNBLOCK | NONE. Ao instalar: troque project, registre baseline.commit real e crie o checkpoint pcm-000001. STATE.json é atualizado na mesma operação que muda missão ativa, checkpoint vigente ou bloqueios. Remova _uso ao instanciar."
+  "updated_at": "2026-01-01T00:00:00Z",
+  "updated_by_role": "controller_reviewer",
+  "_uso": "Estado inicial canônico (.pcm/STATE.json; schemas/state.schema.json). STATUS.md/STATE.md são só resumos derivados. status: READY | ACTIVE | BLOCKED | PAUSED | ARCHIVED. next: DEFINE_MISSION | AWAIT_AUTHORIZATION | EXECUTE | REVIEW | UNBLOCK | NONE. BLOCKED exige blocked não vazio e next UNBLOCK."
 }
