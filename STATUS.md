@@ -1,17 +1,35 @@
-# Status do PCM
+# Status do PCM (resumo)
 
-Este documento registra o estado público atual do PCM (Project Continuity Mechanism).
+> **Resumo público derivado.** A fonte canônica do estado é
+> [`.pcm/STATE.json`](./.pcm/STATE.json) (`pcm-state/1.0`); `.pcm/STATE.md`
+> é o resumo legível equivalente. Em divergência, vale o `STATE.json`.
+
+- **Versão publicada:** `v0.1.0`. A `main` contém trabalho posterior
+  (PUB-07 e PUB-08) **sem nova tag**.
+- **Estado canônico:** `READY`, sem missão ativa, sem bloqueios,
+  próximo passo `DEFINE_MISSION` (ver `.pcm/STATE.json`).
 
 ## Disponível
 
 Estão disponíveis neste repositório:
 
 - o protocolo do PCM;
-- a especificação (spec);
+- a especificação (spec), incluindo `spec/CONFORMANCE.md`;
 - os gates de verificação;
-- os templates;
+- os schemas `pcm-*/1.0` em `schemas/`;
+- os templates em `templates/`;
 - o starter em `starter/.pcm/`;
-- os exemplos em `examples/`.
+- os exemplos em `examples/`, com matriz de rastreabilidade em `examples/README.md`.
+
+## Consolidação PUB-08 (na `main`, sem nova tag)
+
+- Schemas passam a impor as invariantes já normativas: missão `ACCEPTED`
+  exige histórico; evidência `VERIFIED` não é verificada pelo produtor;
+  gate `BLOCKED` nunca é `PASS`; handoff `ACCEPTED` nunca é `FAIL`.
+- Estado canônico único em `.pcm/STATE.json`; este arquivo é só resumo.
+- Instalação e recuperação autocontidas (`docs/INSTALLATION.md`,
+  `docs/RECOVERY.md`).
+- Rastreabilidade dos exemplos completada; `CHANGELOG.md` atualizado.
 
 ## Fora do escopo atual
 
@@ -24,19 +42,8 @@ Não fazem parte do escopo atual e não devem ser presumidos como disponíveis:
 
 ## Observação
 
-A presença de protocolo, especificação, gates, templates, starter e exemplos não equivale à ativação operacional do PCM em um projeto. Qualquer adoção deve ser avaliada e registrada explicitamente pelo projeto adotante.
-
-
-## Aprofundamento de conteúdo (PUB-07)
-
-Na `main`, sem nova tag:
-
-- **Spec normativa completa** em `spec/`: PCM-SPEC, LIFECYCLE, GOVERNANCE, CONTRACTS, GATES e VERSIONING, com MUST/MUST NOT, entidades, invariantes, transições, autoridade, evidência `REPORTED`/`VERIFIED` e resultados `PASS`/`PARTIAL`/`FAIL`/`NOT_RUN`.
-- **Schemas completos** em `schemas/`: `state`, `mission`, `checkpoint`, `evidence` e `handoff` (`pcm-*/1.0`), com tipos, campos obrigatórios e enums.
-- **Templates alinhados** em `templates/`, incluindo o novo `mission.json`; **starter aprofundado** em `starter/.pcm/` (`PROJECT`, `PROTOCOL`, `ROLES`, `STATE`).
-- **Exemplos sintéticos com artefatos** em `examples/`: mínimo aceito, missão interrompida com `PARTIAL`/`NOT_RUN` preservados e mudança arquitetural com ADR substituída e mapa de impacto.
-- **Documentação consolidada**: índice em `docs/README.md`, mapa em `README.md` e fluxo em `WORKFLOW.md`.
-
-## O que continua não estabelecido
-
-Este aprofundamento é de conteúdo e conformidade documental. Ele **não** avança ativação operacional, Regression Guard, governança multiagêntica nem reprodução independente: esses itens permanecem fora do escopo atual, sem gate `PASS` e sem nova tag. Validação independente dos artefatos por terceiros continua `NOT_RUN` até ser executada e registrada com evidência.
+A presença de protocolo, especificação, gates, templates, starter e exemplos
+não equivale à ativação operacional do PCM em um projeto. Qualquer adoção
+deve ser avaliada e registrada explicitamente pelo projeto adotante.
+Validação independente dos artefatos por terceiros continua `NOT_RUN` até ser
+executada e registrada com evidência.
