@@ -2,10 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pcm-handoff/1.0",
   "title": "PCM Handoff",
-  "description": "Transferência de contexto entre sessões ou agentes. Ver spec/CONTRACTS.md e spec/LIFECYCLE.md.",
-  "type": "object",
-  "additionalProperties": false,
-  "required": ["schema", "id", "mission", "status", "from_role", "to_role", "baseline", "state_summary", "done_verified", "done_reported", "pending", "blockers", "risks", "next_authorized_step", "references", "authorization_limits", "acceptance", "created_at"],
+  "description": "Transferência de contexto entre sessões ou agentes. Handoff ACCEPTED nunca tem acceptance.result FAIL/NOT_RUN; REJECTED nunca tem PASS. Ver spec/CONTRACTS.md, spec/LIFECYCLE.md e spec/CONFORMANCE.md.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema", "id", "mission", "status", "from_role", "to_role", "baseline", "state_summary", "done_verified", "done_reported", "pending", "blockers", "risks", "next_authorized_step", "references", "authorization_limits", "acceptance"],
   "properties": {
     "schema": { "const": "pcm-handoff/1.0" },
     "id": { "type": "string", "pattern": "^HO-[0-9]{4,}$" },
@@ -13,14 +12,7 @@
     "status": { "enum": ["PREPARED", "SENT", "ACCEPTED", "REJECTED", "SUPERSEDED"] },
     "from_role": { "enum": ["owner", "controller_reviewer", "executor"] },
     "to_role": { "enum": ["owner", "controller_reviewer", "executor"] },
-    "baseline": {
-      "type": "object", "additionalProperties": false,
-      "required": ["branch", "commit"],
-      "properties": {
-        "branch": { "type": ["string", "null"], "minLength": 1 },
-        "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,64}$" }
-      }
-    },
+    "baseline": { "type": "object", "additionalProperties": false, "required": ["branch", "commit"], "properties": { "branch": { "type": ["string", "null"], "minLength": 1 }, "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,64}$" } } },
     "state_summary": { "type": "string", "minLength": 1 },
     "done_verified": { "type": "array", "items": { "type": "string", "minLength": 1 } },
     "done_reported": { "type": "array", "items": { "type": "string", "minLength": 1 } },
@@ -30,23 +22,16 @@
     "next_authorized_step": { "type": "string", "minLength": 1 },
     "references": { "type": "array", "items": { "type": "string", "minLength": 1 } },
     "authorization_limits": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Limites vigentes citados; handoff não transfere nem amplia autorização." },
-    "acceptance": {
-      "type": ["object", "null"], "additionalProperties": false,
-      "required": ["by_role", "at", "result", "notes"],
-      "properties": {
-        "by_role": { "enum": ["owner", "controller_reviewer", "executor"] },
-        "at": { "type": "string", "format": "date-time" },
-        "result": { "enum": ["PASS", "PARTIAL", "FAIL", "NOT_RUN"] },
-        "notes": { "type": "string" }
-      }
-    },
+    "acceptance": { "type": ["object", "null"], "additionalProperties": false, "required": ["by_role", "at", "result", "notes"], "properties": { "by_role": { "enum": ["owner", "controller_reviewer", "executor"] }, "at": { "type": "string", "format": "date-time" }, "result": { "enum": ["PASS", "PARTIAL", "FAIL", "NOT_RUN"] }, "notes": { "type": "string" } } },
     "created_at": { "type": "string", "format": "date-time" },
     "supersedes": { "type": ["string", "null"], "pattern": "^HO-[0-9]{4,}$" },
     "migrated_from": { "type": "string", "minLength": 1 },
     "_uso": { "type": "string" }
   },
   "allOf": [
-    { "if": { "properties": { "status": { "enum": ["ACCEPTED", "REJECTED"] } } }, "then": { "properties": { "acceptance": { "type": "object" } } } },
-    { "if": { "properties": { "status": { "enum": ["PREPARED", "SENT"] } } }, "then": { "properties": { "acceptance": { "type": "null" } } } }
+    { "if": { "properties": { "status": { "const": "ACCEPTED" } } }, "then": { "properties": { "acceptance": { "type": "object", "properties": { "result": { "enum": ["PASS", "PARTIAL"] } } } } } },
+    { "if": { "properties": { "status": { "const": "REJECTED" } } }, "then": { "properties": { "acceptance": { "type": "object", "properties": { "result": { "enum": ["FAIL", "NOT_RUN", "PARTIAL"] } } } } } },
+    { "if": { "properties": { "status": { "enum": ["PREPARED", "SENT"] } } }, "then": { "properties": { "acceptance": { "type": "null" } } } },
+    { "not": { "properties": { "status": { "const": "ACCEPTED" }, "acceptance": { "type": "object", "properties": { "result": { "const": "FAIL" } }, "required": ["result"] } }, "required": ["status", "acceptance"] } }
   ]
 }
