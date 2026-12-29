@@ -6,7 +6,7 @@ Toda mudança relevante no PCM — de escopo, de método, de contrato ou de esta
 
 ## O que conta como mudança
 
-Exige registro formal (ver `templates/CHANGE-REQUEST.md`):
+Exige registro formal (ver `templates/change-request.md`):
 
 - alteração de objetivo, escopo ou fora de escopo de uma missão;
 - alteração de papéis, autoridade ou limites de um executor;
@@ -28,8 +28,8 @@ Na dúvida, trate como mudança formal. O custo de registrar é baixo; o custo d
 
 ## Fluxo
 
-1. **Propor**: preencher `templates/CHANGE-REQUEST.md` com motivação, descrição, alternativas consideradas e o que acontece se nada mudar.
-2. **Mapear impacto**: usar `templates/IMPACT-MAP.md` para listar arquivos, missões, gates, evidências e dependências afetados — incluindo o que **deixa** de valer.
+1. **Propor**: preencher `templates/change-request.md` com motivação, descrição, alternativas consideradas e o que acontece se nada mudar.
+2. **Mapear impacto**: usar `templates/impact-map.md` para listar arquivos, missões, gates, evidências e dependências afetados — incluindo o que **deixa** de valer.
 3. **Decidir**: Proprietário aprova, rejeita ou pede ajuste; a decisão e seu fundamento ficam registrados na solicitação. Silêncio não é aprovação.
 4. **Executar**: aplicar a mudança em commits identificáveis, atualizando missão/estado/decisões afetados no mesmo movimento.
 5. **Revalidar**: rodar novamente os gates impactados. Evidência anterior à mudança não cobre o estado posterior a ela.
