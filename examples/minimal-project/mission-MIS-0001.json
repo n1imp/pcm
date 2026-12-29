@@ -1,15 +1,15 @@
 {
   "schema": "pcm-mission/1.0",
   "id": "MIS-0001",
-  "title": "Publicar página inicial sintética",
-  "objective": "Existir uma página inicial estática com título e parágrafo, verificável por inspeção do arquivo.",
-  "scope": ["Criar index.html sintético", "Registrar evidência da inspeção"],
-  "out_of_scope": ["Publicar em produção", "Coletar dados de visitantes"],
+  "title": "Criar artefato sintético de exemplo",
+  "objective": "Existir sample-artifact.txt contendo hello pcm, verificável por inspeção do arquivo.",
+  "scope": ["Criar sample-artifact.txt sintético", "Registrar evidência da inspeção"],
+  "out_of_scope": ["Publicar em produção", "Usar dados reais"],
   "acceptance_criteria": [
-    { "id": "AC-01", "description": "index.html existe e contém título e parágrafo.", "required": true }
+    { "id": "AC-01", "description": "sample-artifact.txt existe e contém hello pcm.", "required": true }
   ],
   "expected_evidence": [
-    { "criterion_id": "AC-01", "description": "Inspeção do arquivo index.html na baseline.", "verification": "Controller/Revisor abre o arquivo e confere título e parágrafo." }
+    { "criterion_id": "AC-01", "description": "Inspeção do arquivo sample-artifact.txt na baseline.", "verification": "Controller/Revisor abre o arquivo e confere o conteúdo." }
   ],
   "limits": { "prohibited_without_authorization": ["Publicar", "Acessar dados reais"], "allowed_external_effects": [] },
   "authorization": { "by_role": "owner", "at": "2026-01-01T09:00:00Z", "reference": "autorização sintética registrada neste exemplo" },
