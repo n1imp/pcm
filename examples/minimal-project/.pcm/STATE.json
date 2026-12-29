@@ -1,0 +1,12 @@
+{
+  "schema": "pcm-state/1.0",
+  "project": "minimal-project",
+  "status": "READY",
+  "checkpoint": "pcm-000002",
+  "baseline": { "branch": "main", "commit": null },
+  "active_mission": null,
+  "blocked": [],
+  "next": "DEFINE_MISSION",
+  "updated_at": "2026-01-02T10:00:00Z",
+  "updated_by_role": "controller_reviewer"
+}
