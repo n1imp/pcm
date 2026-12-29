@@ -1,0 +1,18 @@
+{
+  "schema": "pcm-checkpoint/1.0",
+  "id": "pcm-000002",
+  "mission": "MIS-0001",
+  "status": "VALID",
+  "baseline": { "branch": "main", "commit": null },
+  "summary": "Missão sintética MIS-0001 aceita; nenhum bloqueio; projeto pronto para definir a próxima missão.",
+  "verified": ["AC-01: sample-artifact.txt contém hello pcm, conferido por controller_reviewer (evidência EV-0001 VERIFIED)."],
+  "reported": [],
+  "blockers": [],
+  "gates": [
+    { "id": "gate-ac-01", "required": true, "establishment": "ESTABLISHED", "result": "PASS", "evidence_reference": "evidence-MIS-0001.json#EV-0001", "recorded_by_role": "controller_reviewer", "recorded_at": "2026-01-01T11:00:00Z", "notes": "Exemplo sintético; PASS ilustrativo." }
+  ],
+  "next_authorized_step": "Definir próxima missão (DEFINE_MISSION); nenhuma execução autorizada além disso.",
+  "recorded_by_role": "controller_reviewer",
+  "recorded_at": "2026-01-01T11:05:00Z",
+  "supersedes": "pcm-000001"
+}
