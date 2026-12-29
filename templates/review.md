@@ -45,6 +45,13 @@ Regras da escala:
 - [ ] Estado e próximo passo atualizados e coerentes com a entrega.
 - [ ] Checkpoint registrado (`templates/checkpoint.json`).
 - [ ] Decisões novas registradas (ADR quando aplicável).
+
+
+## Conformidade PCM
+
+- Papéis canônicos: revisor `controller_reviewer` (ou `owner`), distinto do `executor` que produziu a entrega. Ninguém aprova o próprio trabalho.
+- Promoção de evidência `REPORTED` → `VERIFIED` só após conferência do artefato bruto, registrando `verified_by_role` e instante no manifesto (`templates/evidence-manifest.json`).
+- Decisão da revisão sobre a missão: `ACCEPTED` somente com gates obrigatórios em `PASS`; caso contrário, devolver a `IN_PROGRESS` com achados ou encerrar `CLOSED` com `closure_reason` — `PARTIAL` não vira `PASS` (ver `spec/GATES.md` e `spec/LIFECYCLE.md`).
 - [ ] Um próximo executor conseguiria retomar só pelos registros (ver `docs/PORTABILITY.md`).
 
 ## Conclusão
