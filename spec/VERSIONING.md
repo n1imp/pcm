@@ -49,3 +49,16 @@ São versionados independentemente, mas de forma coordenada:
 2. Nenhuma versão publicada muda de significado depois de publicada.
 3. Todo artefato declara a versão pela qual deve ser julgado; julgamento retroativo por versão posterior é proibido (MUST NOT).
 4. Sem tag nova, o conteúdo da `main` é trabalho em andamento e **MUST NOT** ser apresentado como release.
+
+## 7. Esclarecimento PUB-08 — invariantes já normativas
+
+As invariantes C1–C7 de [`CONFORMANCE.md`](./CONFORMANCE.md) já eram
+normativas em `CONTRACTS.md`/`LIFECYCLE.md`/`GATES.md`; a consolidação PUB-08
+apenas faz os schemas `pcm-*/1.0` impô-las mecanicamente. Artefato que as
+violava (ex.: missão `ACCEPTED` sem histórico, evidência `VERIFIED` pelo
+próprio produtor, gate `BLOCKED` com `PASS`, handoff `ACCEPTED` com `FAIL`)
+nunca foi conforme, portanto não há major novo nem tag nova. Apertar além
+dessas invariantes, remover campo ou mudar significado de enum **MUST**
+gerar major novo. `.pcm/STATE.json` é a fonte canônica do estado;
+`STATUS.md` e `.pcm/STATE.md` são resumos derivados e **MUST NOT** ser
+tratados como fonte.
