@@ -1,1 +1,56 @@
-{"mission":null,"next":null}
+{
+  "_uso": "Transferência entre sessões, agentes ou ferramentas: nada essencial pode depender da conversa anterior. Quem sai congela e registra; quem entra lê missão, estado, último checkpoint e evidência — nessa ordem — e declara o próximo passo entendido antes de agir. Sem segredos nem dados privados. Ver docs/PORTABILITY.md.",
+  "mission": "<referência à missão vigente, com escopo e fora de escopo>",
+  "from_role": "<papel de quem entrega>",
+  "to_role": "<papel de quem recebe>",
+  "state_reference": {
+    "branch": "<branch>",
+    "commit": "<hash do ponto exato de parada>",
+    "status_file": "<STATUS.md ou .pcm/STATE.md>",
+    "last_valid_checkpoint": "<referência ao checkpoint válido mais recente>"
+  },
+  "done": [
+    "<o que foi concluído, com evidência apontada>"
+  ],
+  "not_done": [
+    "<o que não foi feito e por quê>"
+  ],
+  "gates": [
+    {
+      "gate": "<nome/critério>",
+      "result": "PASS | PARTIAL | FAIL | NOT_RUN",
+      "evidence": "<referência no manifesto de evidência>",
+      "gaps": "<lacunas quando PARTIAL, com dono>"
+    }
+  ],
+  "open_decisions": [
+    {
+      "decision": "<decisão pendente>",
+      "decided_by_role": "<quem tem autoridade>",
+      "blocks_next": "<true/false>"
+    }
+  ],
+  "blockers": [
+    "<bloqueio e de quem depende>"
+  ],
+  "divergences": [
+    "<divergência entre registros — quem entra não resolve em silêncio; reporta ao Controller/Revisor ou Proprietário>"
+  ],
+  "access": "<acessos necessários e onde são concedidos, sem copiar segredos>",
+  "next": {
+    "action": "<próxima ação exata de quem recebe>",
+    "owner_role": "<papel responsável>",
+    "entry_conditions": "<o que precisa estar verdade para começar>",
+    "read_first": [
+      "<missão>",
+      "<estado>",
+      "<último checkpoint>",
+      "<evidência>"
+    ]
+  },
+  "acceptance": {
+    "received_by_role": "<quem confirmou a leitura, ou null>",
+    "understood_next_step": "<próximo passo como entendido por quem entra, ou null>",
+    "portability_gates": "PASS | PARTIAL | FAIL | NOT_RUN — ver gates em docs/PORTABILITY.md"
+  }
+}
