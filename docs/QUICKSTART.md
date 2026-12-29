@@ -1,16 +1,16 @@
 # QUICKSTART — Início rápido
 
-Defina papéis, escreva STATE, autorize missão, execute, colete evidência, revise, registre checkpoint.
+Defina papéis, escreva o estado, autorize missão, execute, colete evidência, revise, registre checkpoint.
 
 ## Para quem é
 
-Para quem vai conduzir um projeto com agentes de IA e quer continuidade entre sessões sem depender da memória da conversa. Este roteiro leva do zero à primeira missão fechada com evidência. Instalação detalhada em `docs/INSTALLATION.md`; limites do método em `docs/LIMITATIONS.md`.
+Para quem vai conduzir um projeto com agentes de IA e quer continuidade entre sessões sem depender da memória da conversa. Este roteiro leva do zero à primeira missão fechada com evidência. Instalação detalhada e autocontida em `docs/INSTALLATION.md`; limites do método em `docs/LIMITATIONS.md`; invariantes em `spec/CONFORMANCE.md`.
 
 ## Antes de começar
 
 - Um repositório versionado para o projeto.
 - Um Proprietário que decide escopo e aceita entregas.
-- A estrutura do PCM copiada para o projeto (`starter/.pcm/`), sem sobrescrever estado existente sem backup.
+- A estrutura do PCM copiada para o projeto (`starter/.pcm/`) ou criada a partir dos modelos embutidos em `docs/INSTALLATION.md`, sem sobrescrever estado existente sem backup.
 
 ## Passo a passo
 
@@ -26,27 +26,27 @@ Quem executa não deve ser o único a revisar o próprio trabalho.
 
 ### 2. Escreva o estado (STATE)
 
-Em `.pcm/STATE.md`/`STATUS.md`, registre onde o projeto está: o que existe, o que funciona (com evidência), o que está quebrado, o que é desconhecido (`NOT_RUN`) e qual é o próximo passo. Estado honesto vale mais que estado bonito.
+Em `.pcm/STATE.json` — a **fonte canônica** do estado — registre onde o projeto está: o que existe, o que funciona (com evidência), o que está quebrado, o que é desconhecido (`NOT_RUN`) e qual é o próximo passo. `STATUS.md` e `.pcm/STATE.md` são apenas resumos derivados. Estado honesto vale mais que estado bonito.
 
 ### 3. Autorize a missão
 
-A partir de `templates/MISSION.md`, escreva objetivo, escopo, **fora de escopo**, critérios de aceite, gates e limites do executor. A missão só começa com autorização registrada do Proprietário; silêncio não autoriza.
+Escreva objetivo, escopo, **fora de escopo**, critérios de aceite (`AC-*`), evidência esperada, limites e gates. O Proprietário autoriza explicitamente; sem autorização, a missão fica `PROPOSED` e nada executa.
 
 ### 4. Execute dentro do escopo
 
-O Executor trabalha apenas no autorizado. Descobriu algo fora do escopo? Registra e pede decisão — não amplia a missão por conta própria (ver `docs/CHANGE-MANAGEMENT.md`).
+O Executor trabalha apenas no autorizado. Descobriu algo fora do escopo? Registra e pede decisão — não resolve por conta própria.
 
 ### 5. Colete evidência
 
-Guarde saída bruta, hashes/commits e manifesto (`templates/evidence-manifest.json`), ligando cada critério de aceite ao artefato que o sustenta. Sem segredos nem dados privados nos registros. Ver `docs/EVIDENCE.md`.
+Guarde saída bruta, hashes/commits e manifesto de evidência (`pcm-evidence/1.0`), ligando cada critério à sua prova (`EV-*`). Evidência `VERIFIED` exige verificador distinto de quem a produziu.
 
 ### 6. Revise pelos gates
 
-O Controller/Revisor confere a evidência e registra cada gate como `PASS`, `PARTIAL`, `FAIL` ou `NOT_RUN`. `PARTIAL` exige lacunas e dono; `NOT_RUN` não aprova nada; `FAIL` devolve para correção ou decisão do Proprietário.
+O Controller/Revisor confere a evidência e registra cada gate como `PASS`, `PARTIAL`, `FAIL` ou `NOT_RUN`. Gate `BLOCKED` nunca é `PASS`; `PARTIAL` não vira `PASS` por cansaço.
 
 ### 7. Registre checkpoint e próximo passo
 
-Feche com `templates/checkpoint.json`: o que foi feito, resultado dos gates, decisões tomadas, pendências, bloqueios e o próximo passo exato. Atualize o estado. É esse registro que permite a outra sessão — ou outro agente — retomar sem redescobrir o projeto (ver `docs/PORTABILITY.md`).
+Feche com um checkpoint (`pcm-checkpoint/1.0`): o que foi feito, resultado dos gates, decisões tomadas, pendências e o próximo passo autorizado. Atualize `.pcm/STATE.json` e só depois os resumos derivados. Missão `ACCEPTED` exige histórico de transições.
 
 ## Ciclo resumido
 
@@ -60,12 +60,4 @@ papéis → estado → missão autorizada → execução → evidência → gate
 - **Estado otimista**: marcar como pronto o que não foi verificado; use `NOT_RUN`.
 - **Evidência de memória**: resumir resultado sem guardar a saída bruta.
 - **Revisor igual ao executor**: gate sem conferência distinta é formalidade.
-- **Segredo no registro**: credencial copiada para estado ou evidência contamina o histórico.
-
-## Se algo travar
-
-Sessão caiu, registros divergem ou o contexto se perdeu: pare, não improvise sobre a divergência e siga `docs/RECOVERY.md`. Bloqueio registrado é progresso; bloqueio escondido vira retrabalho.
-
-## Limites deste roteiro
-
-Seguir o início rápido instala o ciclo básico; não ativa operação, não cria Regression Guard, não estabelece governança multiagêntica e não demonstra reprodução independente. Estado de validação em `docs/VALIDATION-STATUS.md`.
+- **Editar o resumo**: corrigir `STATUS.md`/`STATE.md` em vez do `STATE.json` canônico.
