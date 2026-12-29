@@ -24,3 +24,16 @@ Uma missão `BLOCKED` ou com resultado `PARTIAL` **não é promovida** a conclu�
 - até lá, qualquer relatório deve manter explicitamente `BLOCKED`/`PARTIAL` e a causa da interrupção.
 
 > Este exemplo ilustra o registro esperado. Ele não é evidência de uma execução real nem de ativação operacional do PCM.
+
+
+## Artefatos deste exemplo
+
+Todos sintéticos e válidos contra os schemas indicados:
+
+| Arquivo | Schema | Papel no exemplo |
+|---|---|---|
+| [`checkpoint-pcm-000010.json`](./checkpoint-pcm-000010.json) | `pcm-checkpoint/1.0` | Ponto de parada: gate `PARTIAL`, gate `BLOCKED`/`NOT_RUN`, bloqueio `BLK-0001` com dono |
+| [`evidence-MIS-0007.json`](./evidence-MIS-0007.json) | `pcm-evidence/1.0` | `EV-0010` `PARTIAL`/`VERIFIED` e `EV-0011` `NOT_RUN`/`REPORTED` com motivo |
+| [`handoff-HO-0007.json`](./handoff-HO-0007.json) | `pcm-handoff/1.0` | Transferência `SENT` aguardando aceite de quem retoma, com limites citados |
+
+Interrupção não muda o estado da missão nem apaga o que falta: quem retoma começa conferindo baseline e checkpoint, sem depender da conversa anterior.
