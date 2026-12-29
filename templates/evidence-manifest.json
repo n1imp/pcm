@@ -1,34 +1,42 @@
 {
-  "_uso": "Manifesto de evidência de uma entrega: liga cada critério de aceite ao artefato que o sustenta. Guarde saída bruta e hashes; distinga evidência reportada de verificada. Sem segredos nem dados privados — saneie antes de registrar e anote o saneamento. Ver docs/EVIDENCE.md.",
-  "mission": "<referência à missão/entrega>",
-  "state_reference": {
-    "branch": "<branch>",
-    "commit": "<hash do estado ao qual a evidência se refere>"
-  },
+  "schema": "pcm-evidence/1.0",
+  "mission": "MIS-0001",
+  "state_reference": { "branch": "main", "commit": null },
   "artifacts": [
     {
-      "id": "EV-001",
-      "criterion": "<gate/critério de aceite sustentado>",
-      "kind": "<saída bruta de teste | commit | artefato | registro de revisão | outro>",
-      "reference": "<caminho, commit ou identificador do artefato>",
-      "hash": "<hash/checksum do artefato, ou null>",
-      "produced_by_role": "<papel de quem produziu>",
-      "status": "reported | verified",
-      "verified_by_role": "<papel distinto de quem produziu; obrigatório para verified>",
-      "result": "PASS | PARTIAL | FAIL | NOT_RUN",
-      "conditions": "<condições de produção: entradas, ambiente, limitações conhecidas>",
-      "sanitized": "<true se houve remoção de segredo/dado privado da saída bruta; descrever sem reproduzir>",
-      "valid_until": "<mudança que invalida esta evidência e exige revalidação>"
-    }
-  ],
-  "not_run": [
+      "id": "EV-0001",
+      "criterion": "AC-01",
+      "kind": "test_report",
+      "reference": "caminho, commit ou identificador do artefato bruto",
+      "hash": null,
+      "result": "PARTIAL",
+      "status": "REPORTED",
+      "produced_by_role": "executor",
+      "verified_by_role": null,
+      "conditions": "Entradas, ambiente, baseline e limitações conhecidas da produção.",
+      "sanitized": true,
+      "valid_until": null,
+      "not_run_reason": null
+    },
     {
-      "criterion": "<critério não verificado>",
-      "reason": "<por que não foi executado>",
-      "owner_role": "<quem resolve>"
+      "id": "EV-0002",
+      "criterion": "AC-02",
+      "kind": "other",
+      "reference": null,
+      "hash": null,
+      "result": "NOT_RUN",
+      "status": "REPORTED",
+      "produced_by_role": "executor",
+      "verified_by_role": null,
+      "conditions": "Não executado nesta baseline.",
+      "sanitized": true,
+      "valid_until": null,
+      "not_run_reason": "Motivo explícito e quem resolve (papel)."
     }
   ],
-  "gaps": [
-    "<lacuna conhecida quando algum resultado é PARTIAL, com dono e próximo passo>"
-  ]
+  "not_run": ["AC-02: motivo e papel responsável por resolver."],
+  "gaps": ["Lacuna conhecida quando algum resultado é PARTIAL, com dono e próximo passo."],
+  "generated_by_role": "executor",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "_uso": "Manifesto de evidência de uma entrega (schemas/evidence.schema.json): liga cada critério de aceite ao artefato que o sustenta. Guarde saída bruta e hashes; distinga o que foi apenas relatado (REPORTED) do que foi conferido por papel distinto (VERIFIED, com verified_by_role obrigatório). result: PASS | PARTIAL | FAIL | NOT_RUN; PARTIAL não vira PASS e NOT_RUN exige not_run_reason. kind: artifact | test_report | commit | review_record | screenshot | log | document | other. sanitized=true somente após conferência real de ausência de segredo/dado privado, sem reproduzir o valor removido. valid_until é o instante ou mudança que invalida a evidência e exige revalidação. Remova _uso ao instanciar."
 }
