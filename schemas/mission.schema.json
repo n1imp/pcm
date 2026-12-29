@@ -1,1 +1,92 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","title":"pcm-mission","type":"object","required":["id","objective","scope","out_of_scope","acceptance_criteria","expected_evidence","authorization"],"properties":{"id":{"type":"string"},"objective":{"type":"string"},"scope":{"type":"array"},"out_of_scope":{"type":"array"},"acceptance_criteria":{"type":"array"},"expected_evidence":{"type":"array"},"authorization":{"type":"object"}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pcm-mission/1.0",
+  "title": "PCM Mission",
+  "description": "Missão PCM: unidade autorizada de trabalho. Ver spec/CONTRACTS.md e spec/LIFECYCLE.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "title", "objective", "scope", "out_of_scope", "acceptance_criteria", "expected_evidence", "limits", "authorization", "status", "closure_reason", "baseline", "transitions"],
+  "properties": {
+    "schema": { "const": "pcm-mission/1.0" },
+    "id": { "type": "string", "pattern": "^MIS-[0-9]{4,}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1, "description": "Resultado observável esperado." },
+    "scope": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "out_of_scope": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "acceptance_criteria": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "description", "required"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^AC-[0-9]{2,}$" },
+          "description": { "type": "string", "minLength": 1 },
+          "required": { "type": "boolean" }
+        }
+      }
+    },
+    "expected_evidence": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["criterion_id", "description", "verification"],
+        "properties": {
+          "criterion_id": { "type": "string", "pattern": "^AC-[0-9]{2,}$" },
+          "description": { "type": "string", "minLength": 1 },
+          "verification": { "type": "string", "minLength": 1, "description": "Como um papel distinto conferirá a evidência." }
+        }
+      }
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["prohibited_without_authorization", "allowed_external_effects"],
+      "properties": {
+        "prohibited_without_authorization": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "allowed_external_effects": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "authorization": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["by_role", "at", "reference"],
+      "properties": {
+        "by_role": { "const": "owner" },
+        "at": { "type": "string", "format": "date-time" },
+        "reference": { "type": "string", "minLength": 1 }
+      }
+    },
+    "status": { "enum": ["PROPOSED", "AUTHORIZED", "IN_PROGRESS", "BLOCKED", "UNDER_REVIEW", "ACCEPTED", "CLOSED"] },
+    "closure_reason": { "type": ["string", "null"], "enum": ["partial", "failed", "cancelled", "superseded", null] },
+    "superseded_by": { "type": ["string", "null"], "pattern": "^MIS-[0-9]{4,}$" },
+    "baseline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["branch", "commit"],
+      "properties": {
+        "branch": { "type": ["string", "null"], "minLength": 1 },
+        "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,64}$" }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["from", "to", "by_role", "at", "reason"],
+        "properties": {
+          "from": { "type": ["string", "null"], "enum": ["PROPOSED", "AUTHORIZED", "IN_PROGRESS", "BLOCKED", "UNDER_REVIEW", "ACCEPTED", "CLOSED", null] },
+          "to": { "enum": ["PROPOSED", "AUTHORIZED", "IN_PROGRESS", "BLOCKED", "UNDER_REVIEW", "ACCEPTED", "CLOSED"] },
+          "by_role": { "enum": ["owner", "controller_reviewer", "executor"] },
+          "at": { "type": "string", "format": "date-time" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "migrated_from": { "type": "string", "minLength": 1 },
+    "_uso": { "type": "string" }
+  },
+  "allOf": [
+    { "if": { "properties": { "status": { "enum": ["AUTHORIZED", "IN_PROGRESS", "BLOCKED", "UNDER_REVIEW", "ACCEPTED"] } } }, "then": { "properties": { "authorization": { "type": "object" } } } },
+    { "if": { "properties": { "status": { "const": "CLOSED" } } }, "then": { "properties": { "closure_reason": { "type": "string" } } } },
+    { "if": { "properties": { "closure_reason": { "const": "superseded" } } }, "then": { "required": ["superseded_by"], "properties": { "superseded_by": { "type": "string" } } } }
+  ]
+}
