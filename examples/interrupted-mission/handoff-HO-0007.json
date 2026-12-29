@@ -1,0 +1,21 @@
+{
+  "schema": "pcm-handoff/1.0",
+  "id": "HO-0007",
+  "mission": "MIS-0007",
+  "status": "SENT",
+  "from_role": "executor",
+  "to_role": "executor",
+  "baseline": { "branch": "main", "commit": null },
+  "state_summary": "Missão sintética MIS-0007 interrompida; checkpoint pcm-000010 é o ponto de retomada. Nada foi aceito.",
+  "done_verified": ["AC-01 parcial conferido (EV-0010 PARTIAL/VERIFIED)."],
+  "done_reported": ["AC-02 iniciado segundo o executor anterior, ainda REPORTED."],
+  "pending": ["Concluir AC-01", "Executar AC-02 e o gate de integração após o desbloqueio"],
+  "blockers": ["BLK-0001: ambiente de teste indisponível; dono owner."],
+  "risks": ["Baseline pode ter mudado desde o checkpoint; conferir antes de alterar qualquer arquivo."],
+  "next_authorized_step": "Conferir baseline, ler checkpoint e evidência, retomar AC-02 dentro do escopo já autorizado.",
+  "references": ["checkpoint-pcm-000010.json", "evidence-MIS-0007.json"],
+  "authorization_limits": ["Não ampliar escopo", "Não executar gate de integração enquanto BLK-0001 vigorar", "Sem dados reais"],
+  "acceptance": null,
+  "created_at": "2026-01-03T15:15:00Z",
+  "supersedes": null
+}
