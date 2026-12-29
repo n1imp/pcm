@@ -10,7 +10,7 @@ Clone este repositório:
 git clone https://github.com/n1imp/pcm.git
 ```
 
-Copie as pastas `.pcm/` e `templates/` para a raiz do seu projeto e siga as instruções contidas nelas para registrar estado, decisões e evidências.
+Copie somente `starter/.pcm/` para a raiz do seu projeto.
 
 ## Princípios
 
