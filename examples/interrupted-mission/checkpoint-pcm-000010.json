@@ -1,0 +1,21 @@
+{
+  "schema": "pcm-checkpoint/1.0",
+  "id": "pcm-000010",
+  "mission": "MIS-0007",
+  "status": "VALID",
+  "baseline": { "branch": "main", "commit": null },
+  "summary": "Missão sintética MIS-0007 interrompida no meio da execução; estado preservado para retomada sem memória de sessão. Nada aqui foi aceito.",
+  "verified": ["AC-01 parcial conferido: estrutura inicial existe (evidência EV-0010, PARTIAL/VERIFIED)."],
+  "reported": ["AC-02 relatado pelo executor como iniciado, ainda REPORTED e sem conferência."],
+  "blockers": [
+    { "id": "BLK-0001", "description": "Ambiente de teste sintético indisponível; gate de integração não executado.", "unblocked_by_role": "owner" }
+  ],
+  "gates": [
+    { "id": "gate-ac-01", "required": true, "establishment": "ESTABLISHED", "result": "PARTIAL", "evidence_reference": "evidence-MIS-0007.json#EV-0010", "recorded_by_role": "controller_reviewer", "recorded_at": "2026-01-03T15:00:00Z", "notes": "PARTIAL preservado; não vira PASS." },
+    { "id": "gate-integracao", "required": true, "establishment": "BLOCKED", "result": "NOT_RUN", "evidence_reference": null, "recorded_by_role": "executor", "recorded_at": "2026-01-03T15:05:00Z", "notes": "Ambiente indisponível; aguardando owner." }
+  ],
+  "next_authorized_step": "Retomar AC-02 dentro do escopo já autorizado; gate de integração só após remoção do bloqueio BLK-0001.",
+  "recorded_by_role": "executor",
+  "recorded_at": "2026-01-03T15:10:00Z",
+  "supersedes": "pcm-000009"
+}
