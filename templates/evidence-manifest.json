@@ -1,1 +1,34 @@
-{"artifacts":[]}
+{
+  "_uso": "Manifesto de evidência de uma entrega: liga cada critério de aceite ao artefato que o sustenta. Guarde saída bruta e hashes; distinga evidência reportada de verificada. Sem segredos nem dados privados — saneie antes de registrar e anote o saneamento. Ver docs/EVIDENCE.md.",
+  "mission": "<referência à missão/entrega>",
+  "state_reference": {
+    "branch": "<branch>",
+    "commit": "<hash do estado ao qual a evidência se refere>"
+  },
+  "artifacts": [
+    {
+      "id": "EV-001",
+      "criterion": "<gate/critério de aceite sustentado>",
+      "kind": "<saída bruta de teste | commit | artefato | registro de revisão | outro>",
+      "reference": "<caminho, commit ou identificador do artefato>",
+      "hash": "<hash/checksum do artefato, ou null>",
+      "produced_by_role": "<papel de quem produziu>",
+      "status": "reported | verified",
+      "verified_by_role": "<papel distinto de quem produziu; obrigatório para verified>",
+      "result": "PASS | PARTIAL | FAIL | NOT_RUN",
+      "conditions": "<condições de produção: entradas, ambiente, limitações conhecidas>",
+      "sanitized": "<true se houve remoção de segredo/dado privado da saída bruta; descrever sem reproduzir>",
+      "valid_until": "<mudança que invalida esta evidência e exige revalidação>"
+    }
+  ],
+  "not_run": [
+    {
+      "criterion": "<critério não verificado>",
+      "reason": "<por que não foi executado>",
+      "owner_role": "<quem resolve>"
+    }
+  ],
+  "gaps": [
+    "<lacuna conhecida quando algum resultado é PARTIAL, com dono e próximo passo>"
+  ]
+}
