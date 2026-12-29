@@ -34,7 +34,7 @@ Regra de leitura: na ausência de evidência apontada aqui, o estado é `NOT_RUN
 ## Como um estado muda
 
 1. **Definir o critério antes**: o que será verificado, em que condições e o que conta como `PASS` — registrado na missão ou na solicitação de mudança.
-2. **Executar e coletar evidência**: artefatos verificáveis (commits, registros, saídas, revisões), reunidos conforme `docs/EVIDENCE.md` e `templates/EVIDENCE-MANIFEST.md`.
+2. **Executar e coletar evidência**: artefatos verificáveis (commits, registros, saídas, revisões), reunidos conforme `docs/EVIDENCE.md` e `templates/evidence-manifest.json`.
 3. **Revisar por papel distinto**: quem executou não declara o próprio `PASS`; o Controller/Revisor confere a evidência contra o critério.
 4. **Atualizar este documento** no mesmo movimento: novo estado, data lógica do registro (commit), evidência apontada e lacunas restantes.
 5. **Rebaixar quando invalidado**: mudança posterior que afete a área devolve o estado a `PARTIAL` ou `NOT_RUN` até revalidação (ver `docs/CHANGE-MANAGEMENT.md`).
