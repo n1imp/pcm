@@ -39,6 +39,13 @@ Requisito bom é observável: "rápido" não é requisito; "responde em até X n
 - **Papéis e autoridade**: <quem pode decidir o quê durante a execução>
 - **Dados**: <o que pode/não pode ser usado, registrado ou exposto; segredos e dados privados fora dos registros>
 - **Ambiente/dependências**: <ferramentas, acessos e versões pressupostos>
+
+
+## Conformidade PCM
+
+- Papéis canônicos: `owner` | `controller_reviewer` | `executor`; missão relacionada como `MIS-0000` e critérios como `AC-01`, `AC-02`, …
+- Requisitos normativos usam MUST / MUST NOT / SHOULD / SHOULD NOT / MAY (RFC 2119). Resultado de verificação: `PASS` | `PARTIAL` | `FAIL` | `NOT_RUN`; evidência: `REPORTED` → `VERIFIED` por papel distinto.
+- Estado da spec não substitui o estado da missão (`PROPOSED` → `AUTHORIZED` → `IN_PROGRESS` → `UNDER_REVIEW` → `ACCEPTED`/`CLOSED`): spec aprovada não é autorização de execução (ver `spec/LIFECYCLE.md`).
 - **Limites do método**: <o que esta entrega não prova nem autoriza — ver `docs/LIMITATIONS.md`>
 
 ## Critérios de aceite e gates
