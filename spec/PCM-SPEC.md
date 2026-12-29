@@ -48,14 +48,14 @@ Papéis canônicos: `owner` (Proprietário), `controller_reviewer` (Controlador/
 
 ## 5. Ciclo de vida (resumo)
 
-Estados e transições completos estão em `spec/LIFECYCLE.md`. Em resumo: missão nasce `DRAFT`, só vira `READY` com escopo e critérios completos, só vira `ACTIVE` com autorização, pode ir a `BLOCKED` ou `IN_REVIEW`, e só chega a `COMPLETED` com critérios atendidos por evidência `VERIFIED` e gates sem `FAIL`/`NOT_RUN` indevidos. `PARTIAL` encerra como parcial registrado, nunca como concluído.
+Estados e transições completos estão em `spec/LIFECYCLE.md`. Em resumo: missão nasce `PROPOSED`, só vira `AUTHORIZED` com autorização registrada do Proprietário sobre escopo e critérios completos, executa em `IN_PROGRESS`, pode ir a `BLOCKED` ou `UNDER_REVIEW`, e só chega a `ACCEPTED` com critérios atendidos por evidência `VERIFIED` e gates obrigatórios sem `FAIL`/`NOT_RUN`/`PARTIAL` indevidos. Encerrar sem aceitação plena é `CLOSED` com `closure_reason` — encerrar não é aprovar, e `PARTIAL` nunca é reescrito como concluído.
 
 ## 6. Invariantes globais
 
-1. No máximo uma missão `ACTIVE` por projeto, salvo autorização expressa registrada indicando missões paralelas e seus limites.
+1. No máximo uma missão `IN_PROGRESS` por projeto, salvo autorização expressa registrada indicando missões paralelas e seus limites.
 2. `STATE.json` **MUST** refletir a missão ativa, o último checkpoint válido e os bloqueios vigentes; divergência entre STATE e artefatos é defeito e bloqueia nova execução até reconciliação.
 3. Todo critério de aceitação **MUST** ter pelo menos um item de evidência ou um registro explícito `NOT_RUN`/`PARTIAL` com motivo.
-4. Nenhum gate obrigatório pode estar `FAIL` ou `NOT_RUN` em missão declarada `COMPLETED`.
+4. Nenhum gate obrigatório pode estar `FAIL`, `NOT_RUN` ou `PARTIAL` em missão declarada `ACCEPTED`, salvo exceção registrada do Proprietário.
 5. Toda transição de estado **MUST** ser atribuível a um papel e a um instante (data/hora com fuso ou UTC).
 6. Artefato sem `schema` válido ou fora do schema declarado **MUST NOT** ser usado como base de decisão.
 7. Exceção a qualquer MUST **MUST** ser registrada com autor (Proprietário), escopo, motivo e validade; exceção não registrada não existe.
