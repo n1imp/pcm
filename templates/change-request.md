@@ -43,6 +43,13 @@
 - **Decisor (papel)**: <Proprietário para escopo/custo/risco/autoridade; Controller/Revisor nos demais casos previstos>
 - **Decisão**: <aprovada | aprovada com ajustes | rejeitada>
 - **Fundamento**: <por quê, em termos de evidência e risco>
+
+
+## Conformidade PCM
+
+- Papéis em artefatos: `owner` | `controller_reviewer` | `executor` (Proprietário | Controller/Revisor | Executor). Quem propõe não aprova a própria proposta; silêncio não é aprovação.
+- Mudança material de escopo, critério, custo/risco, dados ou efeito externo exige nova autorização do Proprietário antes da execução (ver `spec/GOVERNANCE.md`); a missão afetada volta a `BLOCKED` ou aguarda em `PROPOSED` até a decisão.
+- Após a mudança, gates afetados são reexecutados e registrados como `PASS` | `PARTIAL` | `FAIL` | `NOT_RUN`; evidência invalidada volta a `REPORTED` até nova conferência `VERIFIED` (ver `spec/GATES.md` e `spec/CONTRACTS.md`).
 - **Condições**: <limites, prazo ou revalidações exigidas>
 
 ## Execução e verificação
