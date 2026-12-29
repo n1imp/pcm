@@ -1,0 +1,28 @@
+{
+  "schema": "pcm-evidence/1.0",
+  "mission": "MIS-0007",
+  "state_reference": { "branch": "main", "commit": null },
+  "artifacts": [
+    {
+      "id": "EV-0010", "criterion": "AC-01", "kind": "document",
+      "reference": "checkpoint-pcm-000010.json",
+      "hash": null, "result": "PARTIAL", "status": "VERIFIED",
+      "produced_by_role": "executor", "verified_by_role": "controller_reviewer",
+      "conditions": "Conferência sintética da estrutura inicial; restante do critério não atendido.",
+      "sanitized": true, "valid_until": null, "not_run_reason": null
+    },
+    {
+      "id": "EV-0011", "criterion": "AC-02", "kind": "other",
+      "reference": null,
+      "hash": null, "result": "NOT_RUN", "status": "REPORTED",
+      "produced_by_role": "executor", "verified_by_role": null,
+      "conditions": "Gate de integração não executado por ambiente indisponível.",
+      "sanitized": true, "valid_until": null,
+      "not_run_reason": "Ambiente de teste sintético indisponível; bloqueio BLK-0001, dono owner."
+    }
+  ],
+  "not_run": ["AC-02: ambiente indisponível (BLK-0001)."],
+  "gaps": ["AC-01 parcial: falta a parte final do critério; AC-02 sem evidência."],
+  "generated_by_role": "executor",
+  "generated_at": "2026-01-03T15:05:00Z"
+}
