@@ -1,0 +1,15 @@
+{
+  "schema": "pcm-state/1.0",
+  "project": "exemplo-interrupted-mission",
+  "status": "BLOCKED",
+  "checkpoint": "pcm-000010",
+  "baseline": { "branch": "main", "commit": null },
+  "active_mission": "MIS-0007",
+  "blocked": [
+    { "id": "BLK-0001", "description": "AC-03 NOT_RUN: verificação final ainda não executada após a interrupção", "unblocked_by_role": "executor", "since": "2026-01-01T03:00:00Z" }
+  ],
+  "next": "UNBLOCK",
+  "updated_at": "2026-01-01T03:00:00Z",
+  "updated_by_role": "controller_reviewer",
+  "_uso": "Exemplo fictício. Fonte canônica do estado do exemplo; README é resumo. Rastreio: MIS-0007 -> evidence-MIS-0007.json -> checkpoint-pcm-000010.json -> handoff-HO-0007.json."
+}
